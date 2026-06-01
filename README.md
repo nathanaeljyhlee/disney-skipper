@@ -8,6 +8,10 @@ Runs entirely in your browser, talks only to Disney's own in-page player API (no
 
 ## Screenshots
 
+See it skip an intro automatically (illustrative mock player — not real Disney+ footage):
+
+![Auto-skip demo](docs/screenshots/demo.gif)
+
 The on-player panel (top-right) — add, edit, and label skip ranges live:
 
 ![On-player skip panel](docs/screenshots/panel.png)
@@ -68,9 +72,13 @@ Then reload. Storage re-seeds from `skips.json` on the next page load.
 
 ## Scope and intent
 
-This is for personal viewing of content you have a legitimate Disney+ subscription to. It does not bypass DRM, does not download or redistribute video, and does not interfere with playback analytics or ads — it only nudges the playhead through user-listed seconds, which is no different from doing it by hand.
+This is for personal viewing of content you have a legitimate Disney+ subscription to. It does not bypass DRM and does not download or redistribute video; it only moves the playhead via the player's own seek function, the same action a viewer can perform manually. Because it does so automatically, this is a form of automated interaction with the player (see the risk note below).
 
-**Use at your own risk.** Automating or modifying a streaming service's player may conflict with that service's Terms of Service. You are responsible for ensuring your use complies with Disney+'s Terms of Service and applicable law. The authors provide this software "as is," with no warranty (see `LICENSE`).
+**Use at your own risk.** Disney+'s Subscriber Agreement / Terms of Use prohibit accessing the service by "automated means" and modifying or tampering with the player's functions. This extension automates an in-player action and therefore may conflict with those terms; Disney could suspend or terminate accounts for violations. You are solely responsible for ensuring your use complies with Disney+'s Terms of Service and applicable law. The authors provide this software "as is," with no warranty (see `LICENSE`).
+
+## Acknowledgements
+
+Thanks to [AutoSkipr](https://github.com/funkyremi/autoskipr) by [@funkyremi](https://github.com/funkyremi). Studying its general approach to auto-skipping segments during streaming playback helped shape this project's direction. Disney+ Skipper takes a different tack — it seeks through **user-defined timestamp ranges** via the player's own `seek()` API, rather than auto-clicking a platform's native skip buttons — but the prior art was a useful starting point.
 
 ## Author
 

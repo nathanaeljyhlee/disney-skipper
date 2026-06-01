@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disney+ Skipper — auto-skip intros, recaps & scenes</title>
+  <meta name="description" content="A tiny, server-free Chrome/Edge extension that auto-skips your own timestamp ranges on Disney+. Unofficial." />
+  <meta property="og:title" content="Disney+ Skipper" />
+  <meta property="og:description" content="Auto-skip your own timestamp ranges on Disney+. Runs entirely in your browser — no servers, no telemetry." />
+  <meta property="og:image" content="screenshots/demo.gif" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root { --navy1:#0c1838; --navy0:#04081a; --gold:#ffcf5c; --sky:#7dd3fc; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #eaf0ff; background: linear-gradient(180deg, var(--navy1), var(--navy0));
+      min-height: 100vh; line-height: 1.6;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 64px 24px 80px; }
+    header { text-align: center; margin-bottom: 40px; }
+    h1 { font-size: 2.6rem; margin: 0 0 8px; letter-spacing: -0.5px; }
+    .tag { color: #aab8e0; font-size: 1.15rem; margin: 0; }
+    .badge {
+      display: inline-block; margin-top: 16px; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.8rem; background: rgba(255,255,255,0.08); color: #aab8e0;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .demo {
+      width: 100%; border-radius: 14px; display: block; margin: 0 auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .caption { text-align: center; color: #7d8bb5; font-size: 0.85rem; margin-top: 10px; }
+    .cta { text-align: center; margin: 36px 0 8px; }
+    .btn {
+      display: inline-block; margin: 6px; padding: 12px 22px; border-radius: 10px;
+      font-weight: 600; text-decoration: none; transition: transform .1s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--gold); color: #1a1300; }
+    .btn-ghost { background: rgba(255,255,255,0.07); color: #eaf0ff; border: 1px solid rgba(255,255,255,0.15); }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 18px; margin: 48px 0; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card p { margin: 0; color: #aab8e0; font-size: 0.92rem; }
+    .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:8px; vertical-align: middle; }
+    footer { text-align: center; color: #6b78a0; font-size: 0.82rem; margin-top: 56px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; }
+    footer a { color: #aab8e0; }
+    .disclaimer { font-size: 0.78rem; color: #5e6a92; max-width: 640px; margin: 18px auto 0; }
+    code { background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 4px; font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Disney+ Skipper</h1>
+      <p class="tag">Auto-skip intros, recaps, and scenes you'd rather not watch — on your own terms.</p>
+      <span class="badge">Chrome / Edge · runs 100% in your browser · no servers, no telemetry</span>
+    </header>
+
+    <img class="demo" src="screenshots/demo.gif" alt="Demo: the playhead automatically skipping past a labeled Intro segment on a video player" />
+    <p class="caption">Illustrative mock player — not real Disney+ footage.</p>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/nathanaeljyhlee/disney-skipper#install">Install it</a>
+      <a class="btn btn-ghost" href="https://github.com/nathanaeljyhlee/disney-skipper">View on GitHub</a>
+    </div>
+
+    <div class="features">
+      <div class="card">
+        <h3><span class="dot" style="background:var(--gold)"></span>Your ranges, per episode</h3>
+        <p>Add labeled start→end ranges right on the player. Keyed by the episode UUID, so they're remembered automatically.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--sky)"></span>Skips while you watch</h3>
+        <p>Polls the player's own timeline and seeks past your ranges as you hit them — no buttons to click.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:#4ade80"></span>Private by design</h3>
+        <p>No accounts, no servers, no analytics. Skip lists live in local extension storage. Nothing leaves your browser.</p>
+      </div>
+    </div>
+
+    <footer>
+      <p>Built by <a href="https://www.linkedin.com/in/nathanaeljlee/">Nathanael Lee</a> ·
+         <a href="https://github.com/nathanaeljyhlee/disney-skipper">Source (MIT)</a> ·
+         Thanks to <a href="https://github.com/funkyremi/autoskipr">AutoSkipr</a> for the inspiration.</p>
+      <p class="disclaimer">
+        <strong>Unofficial.</strong> Not affiliated with, endorsed by, or sponsored by Disney or Disney+.
+        Disney+'s terms restrict automated interaction with their player; this extension automates an in-player action,
+        so use it at your own risk and ensure your use complies with Disney+'s Terms of Service. For personal use of content
+        you have a legitimate subscription to. It does not bypass DRM or download video.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
