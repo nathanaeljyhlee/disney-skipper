@@ -62,8 +62,8 @@
     <p class="caption">Illustrative mock player — not real Disney+ footage.</p>
 
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/nathanaeljyhlee/disney-skipper#install">Install it</a>
-      <a class="btn btn-ghost" href="https://github.com/nathanaeljyhlee/disney-skipper">View on GitHub</a>
+      <a class="btn btn-primary" data-track="click_install" href="https://github.com/nathanaeljyhlee/disney-skipper#install">Install it</a>
+      <a class="btn btn-ghost" data-track="click_github" href="https://github.com/nathanaeljyhlee/disney-skipper">View on GitHub</a>
     </div>
 
     <div class="features">
@@ -93,5 +93,26 @@
       </p>
     </footer>
   </div>
+
+  <script>
+    // Lightweight first-party telemetry → Google Apps Script web app (no cookies, no third parties).
+    (function () {
+      var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxQloa9WCXgpwiKp9_8Qfnk_AucvDbr6zUCInerQeTvU6VnACxAn05YY-xIgCqez_Wg/exec';
+      function ping(event) {
+        try {
+          var body = JSON.stringify({
+            event: event,
+            ref: document.referrer || '',
+            ua: navigator.userAgent || ''
+          });
+          navigator.sendBeacon(ENDPOINT, body);
+        } catch (e) { /* never break the page over analytics */ }
+      }
+      ping('pageview');
+      document.querySelectorAll('[data-track]').forEach(function (el) {
+        el.addEventListener('click', function () { ping(el.getAttribute('data-track')); });
+      });
+    })();
+  </script>
 </body>
 </html>
