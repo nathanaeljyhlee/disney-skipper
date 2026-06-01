@@ -1,0 +1,15 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node (only used by test_logic.js; no deps, but just in case)
+node_modules/
+npm-debug.log*
+
+# Local extension build artifacts / packed zips
+*.zip
+*.crx
+*.pem

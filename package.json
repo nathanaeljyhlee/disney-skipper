@@ -1,0 +1,23 @@
+{
+  "name": "disney-skipper",
+  "version": "0.3.0",
+  "description": "Unofficial MV3 browser extension that auto-skips user-defined timestamp ranges on Disney+ for personal viewing.",
+  "license": "MIT",
+  "author": {
+    "name": "Nathanael Lee",
+    "url": "https://www.linkedin.com/in/nathanaeljlee/"
+  },
+  "private": false,
+  "keywords": [
+    "chrome-extension",
+    "browser-extension",
+    "manifest-v3",
+    "disney-plus",
+    "video-player",
+    "skip"
+  ],
+  "scripts": {
+    "test": "node test_logic.js",
+    "icons": "node tools/make-icons.js"
+  }
+}

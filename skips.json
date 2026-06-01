@@ -1,0 +1,8 @@
+{
+  "_format": "Keys are the UUID from https://www.disneyplus.com/play/<UUID>. Times are in seconds (decimals OK).",
+  "_example": {
+    "<paste-uuid-here>": [
+      { "label": "intro song", "start": 65.0, "end": 92.5 }
+    ]
+  }
+}
